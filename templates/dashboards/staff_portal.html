@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Staff Operations{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div>
+      <h2>Staff operations</h2>
+      <p>Track today's appointments, assist patients, and keep the queue moving.</p>
+      <p class="badge">Doctors on roster: {{ doctor_count }}</p>
+      <p class="badge">Staff on roster: {{ staff_count }}</p>
+    </div>
+    <div class="card">
+      <h3>Quick actions</h3>
+      <p>Use the appointment list to update statuses as patients check in or finish.</p>
+      <a class="btn btn-muted" href="{% url 'notifications' %}">View notifications</a>
+    </div>
+  </section>
+
+  <section style="margin-top:2rem;">
+    <h3>Today's queue ({{ today }})</h3>
+    {% if todays_appointments %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Queue</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appointment in todays_appointments %}
+            <tr>
+              <td>{{ appointment.scheduled_for|date:"H:i" }}</td>
+              <td>{{ appointment.patient.user.get_full_name|default:appointment.patient.user.username }}</td>
+              <td>{{ appointment.doctor }}</td>
+              <td>#{{ appointment.queue_position|default:"-" }}</td>
+              <td>
+                <span class="status {{ appointment.status }}">{{ appointment.get_status_display }}</span>
+                {% if appointment.is_emergency %}
+                  <span class="status emergency">Emergency</span>
+                {% endif %}
+              </td>
+              <td>
+                <a class="btn btn-muted" href="{% url 'update_status' appointment.id %}">Update</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No appointments scheduled today.</p>
+    {% endif %}
+  </section>
+{% endblock %}

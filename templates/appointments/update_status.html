@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Appointment{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:500px; margin:0 auto;">
+    <h2>Update appointment status</h2>
+    <p>{{ appointment.patient.user.get_full_name|default:appointment.patient.user.username }} - {{ appointment.scheduled_for|date:"Y-m-d H:i" }}</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Save</button>
+    </form>
+  </div>
+{% endblock %}

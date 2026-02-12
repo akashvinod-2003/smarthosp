@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Availability{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div>
+      <h2>Availability</h2>
+      <p>Set the days and hours when patients can book appointments.</p>
+    </div>
+    <div class="card">
+      <h3>Add availability</h3>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Add slot window</button>
+      </form>
+    </div>
+  </section>
+
+  <section style="margin-top:2rem;">
+    <h3>Current availability</h3>
+    {% if availabilities %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Slot length</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for availability in availabilities %}
+            <tr>
+              <td>{{ availability.get_weekday_display }}</td>
+              <td>{{ availability.start_time }}</td>
+              <td>{{ availability.end_time }}</td>
+              <td>{{ availability.slot_minutes }} min</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No availability configured yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Dashboard{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div>
+      <h2>Welcome, {{ profile.user.first_name|default:profile.user.username }}</h2>
+      <p>Manage your appointments, reminders, and visit history.</p>
+      <a class="btn" href="{% url 'book_appointment' %}">Book new appointment</a>
+    </div>
+    <div class="card">
+      <h3>Notifications</h3>
+      {% if notifications %}
+        <ul>
+          {% for note in notifications %}
+            <li>{{ note.message }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No new notifications.</p>
+      {% endif %}
+      <a class="btn btn-muted" href="{% url 'notifications' %}">View all</a>
+    </div>
+  </section>
+
+  <section style="margin-top:2rem;">
+    <h3>Upcoming appointments</h3>
+    {% if upcoming_appointments %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Time</th>
+            <th>Queue</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appointment in upcoming_appointments %}
+            <tr>
+              <td>{{ appointment.doctor }}</td>
+              <td>{{ appointment.scheduled_for|date:"Y-m-d H:i" }}</td>
+              <td>
+                {% if appointment.queue_position %}
+                  #{{ appointment.queue_position }} ({{ appointment.estimated_wait_minutes }} min)
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+              <td><span class="status {{ appointment.status }}">{{ appointment.get_status_display }}</span></td>
+              <td>
+                <a class="btn btn-muted" href="{% url 'cancel_appointment' appointment.id %}">Cancel</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No upcoming appointments.</p>
+    {% endif %}
+  </section>
+
+  <section style="margin-top:2rem;">
+    <h3>Recent history</h3>
+    {% if recent_history %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appointment in recent_history %}
+            <tr>
+              <td>{{ appointment.doctor }}</td>
+              <td>{{ appointment.scheduled_for|date:"Y-m-d H:i" }}</td>
+              <td><span class="status {{ appointment.status }}">{{ appointment.get_status_display }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No completed appointments yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

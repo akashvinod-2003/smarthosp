@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Doctor{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:600px; margin:0 auto;">
+    <h2>Add doctor account</h2>
+    <p>Doctors are added by admins only. Share the login details securely after creation.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Create doctor</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Smart Hospital{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <div>
+          <a href="{% url 'home' %}"><strong>Evergreen Hospital</strong></a>
+          <span class="badge">Community care hub</span>
+        </div>
+        <div class="nav-links">
+          <a href="{% url 'home' %}">Home</a>
+          {% if user.is_authenticated %}
+            {% if user.patient_profile %}
+              <a href="{% url 'patient_dashboard' %}">Patient dashboard</a>
+              <a href="{% url 'book_appointment' %}">Book appointment</a>
+            {% endif %}
+            {% if user.doctor_profile %}
+              <a href="{% url 'doctor_dashboard' %}">Doctor dashboard</a>
+              <a href="{% url 'manage_availability' %}">Availability</a>
+            {% endif %}
+            {% if user.staff_profile %}
+              <a href="{% url 'staff_portal' %}">Staff operations</a>
+            {% endif %}
+            {% if user.is_staff %}
+              <a href="{% url 'staff_dashboard' %}">Admin analytics</a>
+              <a href="{% url 'add_doctor' %}">Add doctor</a>
+              <a href="{% url 'add_staff' %}">Add staff</a>
+            {% endif %}
+            <a href="{% url 'notifications' %}">Notifications</a>
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+              {% csrf_token %}
+              <button type="submit" class="nav-button">Logout</button>
+            </form>
+          {% else %}
+            <a href="{% url 'register_patient' %}">Patient registration</a>
+            <a href="{% url 'login' %}">Login</a>
+          {% endif %}
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="message">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+    <script>
+      const themeToggle = document.getElementById('theme-toggle');
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        document.body.classList.add('theme-dark');
+      }
+      const updateThemeToggle = () => {
+        const isDark = document.body.classList.contains('theme-dark');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+      };
+      updateThemeToggle();
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('theme-dark');
+        const isDark = document.body.classList.contains('theme-dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateThemeToggle();
+      });
+    </script>
+  </body>
+</html>

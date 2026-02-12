@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Staff{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:600px; margin:0 auto;">
+    <h2>Add staff account</h2>
+    <p>Staff accounts are created by admins only. Share login details securely after creation.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Create staff account</button>
+    </form>
+  </div>
+{% endblock %}

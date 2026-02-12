@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Evergreen Community Hospital{% endblock %}
+
+{% block content %}
+  <section class="hero home-hero">
+    <div class="hero-panel">
+      <span class="badge">Caring for families since 1998</span>
+      <h1>Evergreen Community Hospital</h1>
+      <p>
+        A friendly, full-service hospital with 24/7 emergency care, modern diagnostics, and a people-first
+        approach to treatment. Our teams coordinate care across departments so patients always feel guided.
+      </p>
+      <div class="info-strip">
+        <span class="badge">Emergency 24/7</span>
+        <span class="badge">Ambulance: +91 555 011 200</span>
+        <span class="badge">Visiting hours: 10:00 - 20:00</span>
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.2rem;">
+        {% if user.is_authenticated %}
+          <a class="btn" href="{% url 'role_redirect' %}">Go to your dashboard</a>
+        {% else %}
+          <a class="btn" href="{% url 'register_patient' %}">New patient registration</a>
+          <a class="btn btn-secondary" href="{% url 'login' %}">Staff & doctor login</a>
+        {% endif %}
+        {% if user.is_staff %}
+          <a class="btn btn-muted" href="{% url 'add_doctor' %}">Add doctor</a>
+          <a class="btn btn-muted" href="{% url 'add_staff' %}">Add staff</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Hospital today</h3>
+      <div class="stat-grid" style="margin-top:1rem;">
+        <div class="stat-tile">
+          <strong>{{ doctor_count }}</strong>
+          <div class="tagline">Doctors on roster</div>
+        </div>
+        <div class="stat-tile">
+          <strong>{{ patient_count }}</strong>
+          <div class="tagline">Registered patients</div>
+        </div>
+        <div class="stat-tile">
+          <strong>{{ upcoming_count }}</strong>
+          <div class="tagline">Upcoming visits</div>
+        </div>
+      </div>
+      <p style="color:var(--muted); margin-top:1rem;">
+        Digital scheduling checks availability, suggests the next slot when full, and alerts patients and staff.
+      </p>
+    </div>
+  </section>
+
+  <section style="margin-top:2.5rem;">
+    <h2>Departments and services</h2>
+    <div class="service-list" style="margin-top:1rem;">
+      <div class="service-card">
+        <h3>Emergency & Trauma</h3>
+        <p>Rapid response teams and critical care support around the clock.</p>
+      </div>
+      <div class="service-card">
+        <h3>Cardiology</h3>
+        <p>Non-invasive diagnostics, cardiac rehab, and specialist consults.</p>
+      </div>
+      <div class="service-card">
+        <h3>Mother & Child Care</h3>
+        <p>Safe deliveries, neonatal care, and pediatric outpatient services.</p>
+      </div>
+      <div class="service-card">
+        <h3>Diagnostics</h3>
+        <p>Imaging, pathology, and lab services with same-day reporting.</p>
+      </div>
+      <div class="service-card">
+        <h3>Pharmacy</h3>
+        <p>On-site pharmacy with support for chronic care management.</p>
+      </div>
+      <div class="service-card">
+        <h3>Physiotherapy</h3>
+        <p>Rehabilitation programs tailored to recovery and mobility.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:2.5rem;" class="care-highlight">
+    <div class="card">
+      <h3>Care teams working together</h3>
+      <p>
+        Nurses, technicians, and front-desk staff keep the hospital running smoothly while doctors focus on care.
+      </p>
+      <ul>
+        <li>Unified queue for walk-ins and appointments.</li>
+        <li>Status updates shared across departments.</li>
+        <li>Patient reminders sent automatically.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Patient resources</h3>
+      <p>Friendly helpers for every step of the visit.</p>
+      <div class="grid" style="margin-top:1rem;">
+        <div>
+          <strong>Help desk</strong>
+          <p style="color:var(--muted); margin:0;">Ground floor, Wing A</p>
+        </div>
+        <div>
+          <strong>Insurance support</strong>
+          <p style="color:var(--muted); margin:0;">Mon-Sat, 9:00 - 18:00</p>
+        </div>
+        <div>
+          <strong>Patient relations</strong>
+          <p style="color:var(--muted); margin:0;">support@evergreen.fake</p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

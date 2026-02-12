@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div>
+      <h2>Admin analytics</h2>
+      <p>Monitor appointment volume, doctor workload, staffing, and operational status.</p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a class="btn" href="/admin/">Open Django admin</a>
+        <a class="btn btn-secondary" href="{% url 'add_doctor' %}">Add doctor</a>
+        <a class="btn btn-muted" href="{% url 'add_staff' %}">Add staff</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Total appointments</h3>
+      <p style="font-size:2rem; margin:0;">{{ totals.total }}</p>
+    </div>
+  </section>
+
+  <section style="margin-top:2rem;" class="grid">
+    <div class="card">
+      <h3>Status breakdown</h3>
+      <ul>
+        {% for item in by_status %}
+          <li>{{ item.status|title }}: {{ item.total }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Today's doctor load</h3>
+      {% if doctor_load %}
+        <ul>
+          {% for doctor in doctor_load %}
+            <li>Dr. {{ doctor.doctor__user__first_name }} {{ doctor.doctor__user__last_name }} ({{ doctor.doctor__user__username }}) - {{ doctor.total }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No appointments today.</p>
+      {% endif %}
+    </div>
+    <div class="card">
+      <h3>Last 7 days</h3>
+      <ul>
+        {% for day in daily_counts %}
+          <li>{{ day.day }}: {{ day.total }} appointments</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}

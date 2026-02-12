@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2>Notifications</h2>
+    <form method="post" style="margin-bottom:1rem;">
+      {% csrf_token %}
+      <button class="btn btn-muted" type="submit">Mark all as read</button>
+    </form>
+    {% if notifications %}
+      <ul>
+        {% for notification in notifications %}
+          <li>
+            <strong>{{ notification.get_kind_display }}</strong> - {{ notification.message }}
+            <small style="color:var(--muted);">{{ notification.created_at|date:"Y-m-d H:i" }}</small>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No notifications yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

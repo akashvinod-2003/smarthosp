@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Emergency{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:700px; margin:0 auto;">
+    <h2>Add emergency case</h2>
+    <p>Emergency cases are inserted at the front of the queue and affected appointments are delayed.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-secondary" type="submit">Add emergency</button>
+    </form>
+  </div>
+{% endblock %}

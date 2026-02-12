@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div>
+      <h2>Welcome, Dr. {{ profile.user.last_name|default:profile.user.username }}</h2>
+      <p>Specialization: {{ profile.specialization }} | Slot length: {{ profile.consultation_minutes }} min</p>
+      <a class="btn" href="{% url 'manage_availability' %}">Manage availability</a>
+      <a class="btn btn-secondary" href="{% url 'add_emergency' %}">Add emergency</a>
+    </div>
+    <div class="card">
+      <h3>Today's queue</h3>
+      {% if todays_appointments %}
+        <ul>
+          {% for appointment in todays_appointments %}
+            <li>
+              {{ appointment.scheduled_for|date:"H:i" }} - {{ appointment.patient.user.get_full_name|default:appointment.patient.user.username }}
+              ({{ appointment.estimated_wait_minutes }} min wait)
+              {% if appointment.is_emergency %}
+                <span class="status emergency">Emergency</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No appointments scheduled today.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section style="margin-top:2rem;">
+    <h3>Upcoming appointments</h3>
+    {% if upcoming_appointments %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Queue</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appointment in upcoming_appointments %}
+            <tr>
+              <td>{{ appointment.patient.user.get_full_name|default:appointment.patient.user.username }}</td>
+              <td>{{ appointment.scheduled_for|date:"Y-m-d H:i" }}</td>
+              <td>
+                <span class="status {{ appointment.status }}">{{ appointment.get_status_display }}</span>
+                {% if appointment.is_emergency %}
+                  <span class="status emergency">Emergency</span>
+                {% endif %}
+              </td>
+              <td>#{{ appointment.queue_position|default:"-" }}</td>
+              <td>
+                <a class="btn btn-muted" href="{% url 'update_status' appointment.id %}">Update</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No upcoming appointments.</p>
+    {% endif %}
+  </section>
+{% endblock %}

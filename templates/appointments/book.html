@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:700px; margin:0 auto;">
+    <h2>Book an appointment</h2>
+    <p>Select a doctor and your preferred slot. The system will confirm or suggest the next available slot.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Book appointment</button>
+    </form>
+  </div>
+{% endblock %}
