@@ -22,7 +22,7 @@ pip install -r requirements.txt
 3. Set environment variables (optional for local dev):
 
 ```bash
-set DJANGO_SECRET_KEY=change-me
+set DJANGO_SECRET_KEY=change-me #change it
 set DJANGO_DEBUG=True
 set DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
 ```
